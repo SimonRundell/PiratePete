@@ -1,0 +1,614 @@
+/*
+ * index.css — single stylesheet for Pirate Pete's Python Programming Quest.
+ * Display face is Pirata One (headings, titles), reading text is IM Fell
+ * English (story/objective copy), both loaded in index.html. Courier New
+ * stays reserved for code, per house style. Card-like surfaces use the
+ * parchment torn-edge technique: an SVG displacement filter (defined once
+ * in index.html) is applied to a ::before that carries the actual
+ * background/shadow, so the warped edge never touches the card's own text.
+ * Licensed under CC BY-NC-SA 4.0.
+ */
+
+:root {
+  /* Colour: aged parchment, weathered wood, deep sea teal, treasure gold */
+  --colour-bg: #f1e6c9;
+  --colour-surface: #fbf5e6;
+  --colour-text: #2b1d0e;
+  --colour-text-muted: #6b5842;
+  --colour-primary: #0f4c5c;
+  --colour-primary-hover: #0a3744;
+  --colour-accent: #8a560c;
+  --colour-accent-hover: #6e440a;
+  --colour-success: #2e7d32;
+  --colour-warning: #b26a00;
+  --colour-danger: #a3281e;
+  --colour-border: #c9b38c;
+  --colour-stream-bg: #efe6cf;
+  --colour-error-bg: #f7dedb;
+  --colour-success-bg: #dfe9df;
+  --colour-toolbar-bg: #0f4c5c;
+  --colour-toolbar-text: #ffffff;
+  --colour-on-primary: #ffffff;
+  --colour-on-accent: #ffffff;
+  --colour-success-text: #163a19;
+  --colour-error-text: #5c1812;
+
+  /* Type */
+  --font-display: 'Pirata One', 'Trebuchet MS', cursive;
+  --font-body: 'IM Fell English', 'Trebuchet MS', Georgia, serif;
+  --font-code: 'Courier New', monospace;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.3rem;
+  --text-xl: 1.9rem;
+  --text-2xl: 2.6rem;
+  --line-height: 1.55;
+
+  /* Space (4px scale) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  /* Shape and depth */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.12);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.14);
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --colour-bg: #15221f;
+    --colour-surface: #1d2e2a;
+    --colour-text: #ecdfc2;
+    --colour-text-muted: #b2a383;
+    --colour-primary: #5fb8cf;
+    --colour-primary-hover: #83cadd;
+    --colour-accent: #e0a84a;
+    --colour-success: #6fbf73;
+    --colour-warning: #e0a84a;
+    --colour-danger: #e5796e;
+    --colour-border: #3c4f47;
+    --colour-stream-bg: #223531;
+    --colour-error-bg: #3a2420;
+    --colour-success-bg: #203329;
+    --colour-toolbar-bg: #0a1715;
+    --colour-toolbar-text: #ecdfc2;
+    --colour-on-primary: #1d2e2a;
+    --colour-on-accent: #1d2e2a;
+    --colour-success-text: #6fbf73;
+    --colour-error-text: #e5796e;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--colour-bg);
+  color: var(--colour-text);
+  font-family: var(--font-body);
+  line-height: var(--line-height);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--colour-primary);
+}
+
+/* ---------- parchment torn edge ---------- */
+
+.parchment-edge {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+
+.parchment-edge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--colour-surface);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    inset 0 0 20px color-mix(in srgb, var(--colour-primary) 20%, transparent),
+    var(--shadow-md);
+  filter: url(#parchment-edge-strong);
+}
+
+/* ---------- toolbar ---------- */
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--colour-toolbar-bg);
+  color: var(--colour-toolbar-text);
+  border-bottom: 3px solid var(--colour-accent);
+}
+
+.toolbar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.app-logo {
+  height: 150px;
+  border-radius: var(--radius-sm);
+  display: block;
+  object-fit: cover;
+}
+
+.app-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  letter-spacing: 0.02em;
+}
+
+.toolbar-actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.kernel-status {
+  margin-left: auto;
+  font-size: var(--text-sm);
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+  white-space: nowrap;
+  color: var(--colour-toolbar-text);
+  border: 1px solid color-mix(in srgb, var(--colour-toolbar-text) 40%, transparent);
+}
+
+.status-loading {
+  background: color-mix(in srgb, var(--colour-toolbar-text) 15%, transparent);
+}
+
+.status-ready {
+  background: var(--colour-success-bg);
+  color: var(--colour-success-text);
+}
+
+.status-running {
+  background: color-mix(in srgb, var(--colour-toolbar-text) 20%, transparent);
+}
+
+.status-error {
+  background: var(--colour-error-bg);
+  color: var(--colour-error-text);
+}
+
+/* ---------- headings ---------- */
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: normal;
+  color: var(--colour-primary);
+  letter-spacing: 0.01em;
+}
+
+/* ---------- buttons ---------- */
+
+button {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  padding: var(--space-2) var(--space-4);
+  min-height: 44px;
+  border: 1px solid var(--colour-accent);
+  border-radius: var(--radius-sm);
+  background: var(--colour-accent);
+  color: var(--colour-on-accent);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease);
+}
+
+button:hover:not(:disabled) {
+  background: var(--colour-accent-hover);
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible,
+.monaco-editor.focused {
+  outline: 3px solid var(--colour-primary);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Toolbar-only variant: sits on the dark toolbar surface. */
+.toolbar-actions button.secondary {
+  background: transparent;
+  color: var(--colour-toolbar-text);
+  border-color: color-mix(in srgb, var(--colour-toolbar-text) 60%, transparent);
+}
+
+.toolbar-actions button.secondary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--colour-toolbar-text) 12%, transparent);
+}
+
+/* General-purpose outline variant for use on parchment surfaces. */
+button.outline {
+  background: transparent;
+  color: var(--colour-primary);
+  border-color: var(--colour-primary);
+}
+
+button.outline:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--colour-primary) 10%, transparent);
+}
+
+/* ---------- quest progress ---------- */
+
+.quest-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: 900px;
+  margin: var(--space-4) auto 0;
+  padding: 0 var(--space-4);
+}
+
+.quest-progress-track {
+  flex: 1;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--colour-stream-bg);
+  border: 1px solid var(--colour-border);
+  overflow: hidden;
+}
+
+.quest-progress-fill {
+  height: 100%;
+  background: var(--colour-accent);
+  transition: width var(--duration-base) var(--ease);
+}
+
+.quest-progress-label {
+  font-size: var(--text-sm);
+  color: var(--colour-text-muted);
+  white-space: nowrap;
+}
+
+/* ---------- notebook layout ---------- */
+
+.notebook {
+  flex: 1;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--space-4);
+}
+
+.banner {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  margin: 0 0 var(--space-4);
+}
+
+.banner-error {
+  background: var(--colour-error-bg);
+  color: var(--colour-danger);
+  border: 1px solid var(--colour-danger);
+}
+
+/* ---------- puzzle card ---------- */
+
+.puzzle-card {
+  padding: var(--space-6);
+  margin-bottom: var(--space-4);
+}
+
+.puzzle-title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--text-xl);
+  margin: 0 0 var(--space-3);
+}
+
+.puzzle-number {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--colour-accent);
+}
+
+.puzzle-story,
+.puzzle-objective {
+  max-width: 70ch;
+}
+
+.puzzle-story strong,
+.puzzle-objective strong {
+  color: var(--colour-accent);
+  font-family: var(--font-body);
+  font-style: italic;
+}
+
+.puzzle-bullets {
+  max-width: 70ch;
+  margin: var(--space-2) 0 var(--space-4);
+}
+
+.puzzle-bullets li {
+  margin-bottom: var(--space-1);
+}
+
+.puzzle-editor {
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin: var(--space-4) 0;
+}
+
+.puzzle-actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-2);
+}
+
+/* ---------- outputs ---------- */
+
+.output-area {
+  margin-top: var(--space-2);
+  border-top: 1px solid var(--colour-border);
+  padding-top: var(--space-2);
+}
+
+.output-area pre {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-code);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+  max-height: 24rem;
+  overflow-y: auto;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--colour-stream-bg);
+}
+
+.output-stderr {
+  background: #f4e3c8;
+  color: #7a4a0b;
+}
+
+.output-error {
+  background: var(--colour-error-bg);
+  color: var(--colour-danger);
+}
+
+.output-result {
+  background: var(--colour-success-bg);
+}
+
+.output-image {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: var(--space-1) 0;
+  background: #fff;
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- input prompt (answers input()) ---------- */
+
+.input-prompt {
+  margin-top: var(--space-2);
+  padding: var(--space-3);
+  background: var(--colour-success-bg);
+  border: 2px dashed var(--colour-accent);
+  border-radius: var(--radius-md);
+}
+
+.input-prompt-label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: var(--space-2);
+  color: var(--colour-text);
+}
+
+.input-prompt-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.input-prompt-row input {
+  flex: 1;
+  min-width: 10rem;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius-sm);
+  background: var(--colour-surface);
+  color: var(--colour-text);
+}
+
+/* ---------- gate puzzles (text-box only) ---------- */
+
+.gate-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 28rem;
+  margin: var(--space-4) 0;
+}
+
+.gate-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.gate-field label {
+  font-weight: bold;
+}
+
+.gate-field input {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius-sm);
+  background: var(--colour-stream-bg);
+  color: var(--colour-text);
+}
+
+.gate-hint {
+  color: var(--colour-danger);
+  font-size: var(--text-sm);
+}
+
+/* ---------- ending screen ---------- */
+
+.ending-card {
+  text-align: center;
+  padding: var(--space-12) var(--space-6);
+}
+
+.ending-flourish {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--colour-accent);
+  margin-top: var(--space-6);
+}
+
+/* ---------- quest navigation ---------- */
+
+.quest-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+/* ---------- parchment dialog ---------- */
+
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: color-mix(in srgb, #000 55%, transparent);
+}
+
+.parchment-dialog {
+  max-width: 32rem;
+  padding: var(--space-8) var(--space-6);
+  text-align: center;
+}
+
+.parchment-dialog--pass::before {
+  box-shadow:
+    inset 0 0 24px color-mix(in srgb, var(--colour-success) 30%, transparent),
+    var(--shadow-md);
+}
+
+.parchment-dialog--fail::before {
+  box-shadow:
+    inset 0 0 24px color-mix(in srgb, var(--colour-danger) 30%, transparent),
+    var(--shadow-md);
+}
+
+.parchment-dialog-message {
+  font-size: var(--text-lg);
+  margin: 0 0 var(--space-6);
+}
+
+.parchment-dialog-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* ---------- footer ---------- */
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+  color: var(--colour-text-muted);
+  font-size: var(--text-sm);
+  padding: var(--space-4);
+  border-top: 1px solid var(--colour-border);
+  background: var(--colour-surface);
+}
+
+.footer p {
+  margin: 0;
+}
+
+.licence-badge {
+  height: 2rem;
+  width: auto;
+}
+
+/* ---------- responsive ---------- */
+
+@media (min-width: 600px) {
+  .puzzle-card {
+    padding: var(--space-8);
+  }
+}
+
+@media (min-width: 900px) {
+  .notebook {
+    padding: var(--space-6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.001ms !important;
+  }
+}

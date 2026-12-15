@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pirate Pete's Python Programming Quest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pirata+One&family=IM+Fell+English:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+
+    <!--
+      Shared filter definitions for the parchment torn-edge effect used on
+      card-like surfaces (see index.css's .parchment-edge /
+      .parchment-edge--subtle). Applied via filter: url(#...) to a card's
+      ::before, so the warped edge never touches the card's own text.
+      Never rendered itself (display: none).
+    -->
+    <svg style="display: none" aria-hidden="true">
+      <filter id="parchment-edge-strong">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="5" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="parchment-edge-subtle">
+        <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="4" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+  </body>
+</html>

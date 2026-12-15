@@ -1,0 +1,478 @@
+===== cell 0 markdown =====
+# The Quest for Pirate Pete's Python Programming Treasure
+
+![pirate pete.webp]([IMAGE])
+
+===== cell 1 markdown =====
+## This is the quest for the mythical treasure of Pirate Pete, infamous Python Programming Pirate and Puzzler.
+
+===== cell 2 markdown =====
+## Puzzle 1: Starting your adventure
+
+**Story:** All Quests have to start somewhere, and yours begins here.
+
+**Objective:** The student needs to create a variable name and assign it a value as shown in the comments section and then print it to the screen. A small bit of code in the following block will check that it is the right output.
+
+===== cell 3 code =====
+# cut and paste the following line (without the comment # mark) and assign it to a variable. You then need to print that variable to the screen. NOTHING ELSE.
+#Ye Quest begins here...
+code="Ye Quest begins here..."
+
+# print out just that variable on the line below and run the code.
+print(code)
+
+===== cell 4 markdown =====
+Copy the output of the previous code block and past it into the input below when you run this checking test:
+
+===== cell 5 code =====
+# Checking Progress
+
+# This code is to check you are on the right track. It uses an encoding
+# method to check the answer. We'll come on to that in due course.
+
+import hashlib
+
+entry = input("Enter the beginning code from the previous code block:").lower()
+text = hashlib.md5(entry.encode())
+md5_hash = text.hexdigest()
+
+textcheck="6da926fa9d4f2fcf12bfeba0af131c89"
+if md5_hash == textcheck:
+  print("Ye be heading in the right direction, me hearty!")
+else:
+  print("Oh no, ye be a little off there, boy, check the output again")
+
+
+===== cell 6 markdown =====
+## Puzzle 2: A walk on the ...
+
+**Story:** You feel like a proper adventure, so you go for a walk. However, we need to know where.
+
+**Objective:** The student generates a string which combines a variable which the student defines and a prompt string. This will be checked in the code check afterwards.
+
+===== cell 7 code =====
+# Define a variable called 'location' and set the value to 'beach'
+location = "beach"
+
+# below output the text "I went for a walk on the" and the variable to the screen.
+print("I went for a walk on the", location)
+
+===== cell 8 markdown =====
+Copy the output of the previous code block and past it into the input below when you run this checking test:
+
+===== cell 9 code =====
+# Checking Progress
+
+# This code is to check you are on the right track. It uses an encoding
+# method to check the answer. We'll come on to that in due course.
+
+import hashlib
+
+entry = input("Enter the output of the previous code block :").lower()
+text = hashlib.md5(entry.encode())
+md5_hash = text.hexdigest()
+
+textcheck="a32a6e50f81db3e715a6016034f471d2"
+if md5_hash == textcheck:
+  print("Ye be heading in the right direction, me hearty!")
+else:
+  print("Oh no, ye be a little off there, boy, check the output again")
+
+===== cell 10 markdown =====
+## Puzzle 2: The walk down the beach
+
+**Story:** As you wander down the beach, you pass various points of interest. As you go, you make note of them, so that you can recall your way back.
+
+**Objective:** The student needs to create an array and then list it in order. A bonus will be available if the student can then list it backwards after.
+
+The points of interest passed are these:
+
+*   Pier
+*   Ice Cream van
+*   Rough stones
+*   The smooth part of the beach
+*   The rockpools
+*   The edge of the shore
+
+===== cell 11 code =====
+# create an array called 'locations' and assign to it the values (cut and pasted) from the bullet points above.
+# Get the punctuation right.
+locations = ["Pier", "Ice Cream van", "Rough stones", "The smooth part of the beach", "The rockpools", "The edge of the shore"]
+
+# Use a loop to print all the locations backwards
+for location in locations:
+    print(location)
+
+===== cell 12 markdown =====
+Copy the output of the previous code block and past it into the input below when you run this checking test:
+
+===== cell 13 code =====
+# Checking Progress
+
+# This code is to check you are on the right track. It uses an encoding
+# method to check the answer. We'll come on to that in due course.
+
+import hashlib
+
+entry = input("Enter the output of the previous code block :").lower()
+text = hashlib.md5(entry.encode())
+md5_hash = text.hexdigest()
+
+textcheck="cdfe32078aaf32cf2e008d3e68b23b1e"
+if md5_hash == textcheck:
+  print("Ye be heading in the right direction, me hearty!")
+else:
+  print("Oh no, ye be a little off there, boy, check the output again")
+
+===== cell 14 markdown =====
+## **Extra Bonus Activity**
+
+===== cell 15 code =====
+# create an array called 'locations' and assign to it the values (cut and pasted) from the bullet points above.
+# Get the punctuation right.
+locations = ["Pier", "Ice Cream van", "Rough stones", "The smooth part of the beach", "The rockpools", "The edge of the shore"]
+
+# Use a loop to print all the locations backwards
+for count in range(len(locations) - 1, -1, -1):
+    print(locations[count])
+
+
+===== cell 16 markdown =====
+**Extra Bonus Checker:** If you attempted to also list it backwards this is the checker for that
+
+===== cell 17 code =====
+# Checking Progress
+
+# This code is to check you are on the right track. It uses an encoding
+# method to check the answer. We'll come on to that in due course.
+
+import hashlib
+
+entry = input("Enter the output of the previous code block :").lower()
+text = hashlib.md5(entry.encode())
+md5_hash = text.hexdigest()
+
+textcheck="c7b6eac3c15e97787d3bb0c9f7507086"
+if md5_hash == textcheck:
+  print("Ye be heading in the right direction, me hearty!")
+else:
+  print("Oh no, ye be a little off there, boy, check the output again")
+
+===== cell 18 markdown =====
+## Puzzle 2: Ahoy! The Message in the Bottle
+
+**Story:** "Look! Ye've found an old message in a bottle, but it's in code! It appears to be an ancient message. Decode it to reveal the next clue!"
+
+**Objective:** The students must reverse a string (the coded message) to find the hidden message.
+
+===== cell 19 code =====
+message = ".ebordraw em ni xob eht dniF .87 eb rebmun ykcul em dna 8171 eb htrib ym fo raey ehT"
+# decode the message in the line below
+decoded_message = message[::-1]
+print("The decoded message is", decoded_message)
+
+===== cell 20 markdown =====
+You rush back to the pier and spot an old ship at the dock. It's called "The Python", so you just know it must be be Pirate Pete's old ship. You attempt to board the ship, but the First Mate bars your way.
+
+===== cell 21 markdown =====
+## Puzzle 3: Pay the First Mate
+
+**Story:** The First Mate says "To come onboard, ye need to pay the sum of £2.75, but I don't have exact change. Ye's goin' to have to pull out all the right change from your pockets to pay me and come 'aboard"
+
+**Objective:** You have a number of coins in your pocket, but you need to know which coins you will need to give the first mate to reach 275.
+
+First, write a small program which puts your coins into an array of integer numbers and works out the sum of them.
+
+Then write a second program where you can input the number of each type of coin which will give you the total number of each coin you need to pay the First Mate.
+
+The coins are:
+
+*   £2  coins: 1
+*   £1  coins: 2
+*   50p coins: 2
+*   20p coins: 1
+*   10p coins: 3
+*   5p  coins: 2
+
+
+===== cell 22 code =====
+# Part One: create an array of the coins called "coins" and record the values of each coin in them
+# hint: Just use the numbers and repeat the value for each coin. To start you off: [200, 100, 100, 50 ... ]
+coins = [200, 100, 100, 50, 50, 20, 10, 10, 10, 5, 5]
+print("The Value of my coins is: ", sum(coins))
+
+===== cell 23 code =====
+# Part Two: How many coins to give the First Mate
+num_2pound = 1
+num_1pound = 0
+num_fiftypee = 1
+num_twenty = 0
+num_ten = 2
+num_five = 1
+
+# Work out how much that would pay out and amend the above until you hit 275
+paying_out= (200*num_2pound) + (100*num_1pound) + (50*num_fiftypee) + (20*num_twenty) + (10*num_ten) + (5*num_five)
+
+print("The total is", paying_out)
+
+===== cell 24 markdown =====
+The pay the First Mate and he lets you on board. You explore the ship until you spy the Captain's Cabin.
+
+In Pirate Pete's Cabin you rummage in the back of the wardrobe and find a large box secured by a lock secured with a 4 digit code. Written on the side of a box are some more instructions.
+
+## Puzzle 4: The Pirate's Passcode
+
+**Story:** "To unlock Pirate Pete’s treasure chest, ye need a 4-digit code. Combine Pirate Pete's birth year (ignoring the century) and lucky number, but the code must be 4 digits long!"
+
+**Objective:** Students will cast integers and strings to create a specific 4-digit code.
+
+===== cell 25 code =====
+# use casting to get the right parts of the strings and numbers from the input
+year = 1718
+lucky_number = 78
+passcode = str(year)[:-2] + str(lucky_number)
+print("Your pirate passcode is:", passcode)
+
+===== cell 26 code =====
+# Checking Progress
+# check the passcode. Enter it in the line below as a number
+passcode = 1778
+# below is the hidden answer. Don't cheat!
+passcodecheck = int(((5 ** 4) + (13 ** 5)) / 209.177727784027) + 1
+
+if passcode == passcodecheck:
+  print("Garr! Ye be on the right track me hearty!")
+else:
+  print("Oooo - tha's not right young 'un - try getting that passscode again!")
+
+===== cell 27 markdown =====
+You punch the Pirate Passcode into the lock and it swings open. The box contains a bag of gold-coloured metal. However, you have no way of knowing whether it is real gold or  not. However there is a slip of paper from the "Banco Piratico" of Jamaica which notes that the weight is the *average* of a number of different weights.
+
+## Puzzle 5: Gold or No Gold? The Weighty Decision
+
+**Story:** "Arrr! Work aout the averages of them weights from ye bill of receipt and then use Pete's trusty scale to tell if a treasure chest be heavy enough with gold. If it weighs over 50, it’s a keeper!"
+
+**Objective:** Work out the average of these elements in the array and then Write a simple comparison to check if the weight of the chest is enough.
+
+===== cell 28 code =====
+receipts=[47, 53, 30, 50, 70, 49, 51, 50, 49, 51, 46]
+weight = sum(receipts)/len(receipts)
+
+# put the comparison around these outputs
+if int(weight) >= 50:
+  print("Ye found real gold! Have a compass!")
+else:
+  # and this one if it isn't gold
+  print("Empty as me soul, the gold must be buried somewhere - perhaps on an Island?")
+
+===== cell 29 markdown =====
+As the scale lifts a little drawer opens and a compass is revealed. Written on the back are more instructions.
+
+## Puzzle 6: The Compass Points the Way!
+
+**Story:** "Yer map shows compass directions as numbers (0 for North, 1 for East, etc.). Rotate the compass ‘round twice to get the final directions!"
+
+**Objective:** Use lists and indexing to “rotate” compass directions.
+
+===== cell 30 code =====
+compass = ["North", "East", "South", "West"]
+# do your calculation here
+compass_direction = compass[2]
+print("Me compass says to ye, Go", compass_direction)
+
+===== cell 31 code =====
+# Checking Progress
+
+# This code is to check you are on the right track. It uses an encoding
+# method to check the answer. We'll come on to that in due course.
+
+import hashlib
+
+entry = input("Enter your compass direction:").lower()
+direction = hashlib.md5(entry.encode())
+md5_hash = direction.hexdigest()
+
+directioncheck="50fd76e33fe5b9617c5ca99008af8904"
+if md5_hash == directioncheck:
+  print("Ye be heading in the right direction, me hearty!")
+else:
+  print("Oh no, ye be a little off there, boy, check the compass calculation again")
+
+
+===== cell 32 markdown =====
+As you face the direction you have calculated, there is a wastepaper basket with a torn up map in it.
+
+## Puzzle 7: Shuffling the Pieces of the Map
+
+**Story:** "The treasure map be torn to pieces, but if ye sort ‘em alphabetically, the path will be clear!"
+
+**Objective:** Students need to sort a list of map fragments.
+
+===== cell 33 code =====
+# Original 4x4 map
+original_map = [
+    ['A', 'B', 'C', 'D'],
+    ['E', 'F', 'G', 'H'],
+    ['I', 'J', 'K', 'L'],
+    ['M', 'N', 'O', 'P']
+]
+
+# Display the original map
+print("\nThis is how the map should look:")
+for row in original_map:
+    print(' '.join(row))
+
+# This is how the map appears
+shuffled_map = [
+    ['E', 'F', 'A', 'B'],
+    ['I', 'J', 'M', 'N'],
+    ['C', 'G', 'H', 'D'],
+    ['O', 'L', 'K', 'P']
+]
+
+# Display the shuffled map
+print("\nThis is the Jumbled up map:")
+for row in shuffled_map:
+    print(' '.join(row))
+
+# Goal: Rearrange to match the original map
+solved_map = sorted(pieces)
+
+# Convert the list of pieces back into a 4x4 solved map
+solved_map = [solved_map[i:i+4] for i in range(0, len(solved_map), 4)]
+
+# Display the solved map
+print("\nSolved Map:")
+for row in solved_map:
+    print(' '.join(row))
+
+
+
+===== cell 34 markdown =====
+## Puzzle 8: A Pirate’s Number Game
+
+**Story:** "There are numbers all around the edge of the map. It seems Pirate Pete used numbers to disguise his location. Use the clues in the list to find the hidden number!"
+
+**Objective:** Work with numbers in a list and calculate the sum.
+
+===== cell 35 markdown =====
+![final map with coords.png]([IMAGE])
+
+===== cell 36 code =====
+numbers = [1011, 20111, 15722, 5244, 10422, 30111, 110, 4500, 7111, 28, 19827, 721, 97, 1718, 2311, 419, 417, 2245, 17332, 234, 117223]
+# work out a sum of the numbers below
+ye_sum_of_numbers = sum(numbers)
+print("Ye sum of coordinates be:", ye_sum_of_numbers)
+
+===== cell 37 markdown =====
+## Puzzle 9: Deciphering Pete's True Name
+
+**Story:** "The Pirate’s real name is hidden in this strange scrambled word! Unscramble it, or he may haunt ye!"
+
+**Objective:** Use basic string manipulation to reorder characters.
+
+===== cell 38 code =====
+scrambled = "oreym"
+# hint: you will need to convert the array by joining them together
+unscrambled = ''.join(sorted(scrambled))
+print("Pirate Pete's true name be:", unscrambled)
+
+===== cell 39 markdown =====
+You say Pirate Pete's real name and the breeze carries it away to a far off treasure island...
+
+===== cell 40 markdown =====
+## Puzzle 10: The Lost Coordinates
+
+**Story:** "Ye coordinates I did hide as ye_sum_of_numbers were given as one big number. Split it up to find the X and Y positions of the treasure!"
+
+**Objective:** Cast the sum_numbers from Puzzle 8 into a string, split that string into two 3 digit numbers and cast them back into two integers.
+
+===== cell 41 code =====
+ye_sum_of_numbers = 256914
+#cast ye_sum_of_numbers to a string
+coordinates = str(ye_sum_of_numbers)
+# split the cordinates and cast them to integers below
+x_coordinate = coordinates[:3]
+y_coordinate = coordinates[3:]
+print("X coordinate:", x_coordinate)
+print("Y coordinate:", y_coordinate)
+
+===== cell 42 markdown =====
+## Puzzle 11: Avoid the Traps in the Cave of the Skull!
+
+**Story:** "Be careful! Random Traps lie ahead, but only if ye walk the wrong way. Use a random number and logic to avoid the danger!"
+
+**Objective:** Build a little jeapordy into the code by having a number of turns, at each turn a there is a 50% random chance that a trap might be triggered and cause you a little injury. When the number of injuries reaches 3, then you are dead or if after 10 turns you are still alive, then you have passed safely through the cave of the skull.
+
+===== cell 43 code =====
+import random
+turns = 0
+injuries = 0
+
+for turns in range(1,10):
+  walk_direction=input(f"Step {turns} Current injuries {injuries}: Turn Left or Right?").lower()
+  print(f"You turn to the {walk_direction}")
+  injury = random.randint(0,1)
+  if injury==1:
+    injuries = injuries + 1
+    print(f"Oh, no a trap causes you an injury. You now have {injuries} injuries on your body!")
+  if injuries>2:
+    print(f"You have died from an excessive amount of injuries.")
+    break
+
+if injuries<3:
+  print("You have survived the dangerous path through the cave of the skull!")
+
+
+===== cell 44 markdown =====
+## X Marks the Spot!
+
+**Story:** "Ye’ve made it to the spot where the ‘X’ be on yer map! Dig in the exact spot to reveal the buried treasure!"
+
+**Objective:** Enter the X and Y coordinates to confirm your answers and display success.
+
+===== cell 45 code =====
+x_coordinate = 256
+y_coordinate = 914
+
+# the following two lines conceal the answers, but don't cheat
+# use the answers you got from Puzzle 8 above
+
+xcheck = int((2 ** 4) * 6 * (2 * 6) / 4 - 32)
+ycheck = int(((45 * 20) + (25 * 5) - (11 * 1)) - ( 10 ** 2))
+
+if x_coordinate == xcheck and y_coordinate == ycheck:
+    print("Congratulations, ye found Pirate Pete’s Treasure! Say me true name to magically open the treasure!")
+else:
+    print("Arr! Ye be in the wrong place!")
+
+
+===== cell 46 markdown =====
+## Final Test: the Magic Treasure Chest
+
+**Story:** There is no lock on the treasure chest and it seems sealed tight. The breeze seems to carry with it a faint echo of a name - was that Pirate Pete's true name? You wonder if that might be the incantation that opens this marvellous promise of riches. You lean close and whisper it to the chest
+
+**Objective:** See if you decifered the name correctly in Puzzle 7 by inputting that name into the checking code below...
+
+===== cell 47 code =====
+# Checking Progress
+
+# This code is to check you got Pirate Pete's true name. It uses an encoding
+# method to check the answer. We'll come on to that in due course.
+
+import hashlib
+entry=input("Enter Pirate Pete's True Name:").lower()
+name = hashlib.md5(entry.encode())
+md5_hash = name.hexdigest()
+
+namecheck="b7dfd2f4375cf9acc5afb4db124be2b2"
+if md5_hash == namecheck:
+  print("The Chest opens an ye be rich!")
+else:
+  print("The chest refuses to open. Ye stays as poor as a ship's mouse.")
+
+===== cell 48 markdown =====
+## Did you find the treasure?
+
+How did you find the adventure?
+
